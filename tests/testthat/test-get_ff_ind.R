@@ -1,6 +1,7 @@
 library(dplyr, warn.conflicts = FALSE)
 
 test_that("get_ff_ind(5) works", {
+  skip_on_cran()
   skip_if_offline("mba.tuck.dartmouth.edu")
 
   cache_dir <- tempfile()
