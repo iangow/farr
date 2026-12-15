@@ -1,4 +1,6 @@
 # farr (development version)
+* `get_test_scores()` and `test_scores` now use integers for school grades.
+  The observations in `test_scores` are unchanged.
 * Refreshed `apple_events` through September 2026 (76 events), adding 17 recent
   events and 12 historical omissions. Corrected the Macworld 2008 date to
   January 15 and retained the December 2019 entry missing from Wikipedia.

@@ -35,7 +35,7 @@ get_test_scores <- function(effect_size = 15, n_students = 1000L,
   sd_talent <- 5
   mean_talent <- 15
   mean_score <- 400
-  grades <- seq(from = as.integer(treatment_grade - (n_grades)/2), by = 1,
+  grades <- seq(from = as.integer(treatment_grade - (n_grades)/2), by = 1L,
                 length.out = n_grades)
   grade_effect_data <- dplyr::tibble(grade = 1:12L,
                                      grade_effect = c(50, 52, 58, 76,
