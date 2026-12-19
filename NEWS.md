@@ -1,4 +1,8 @@
 # farr (development version)
+* `check_data()`, `fetch_data()` and `update_data()` use the project's
+  `data_manifest.toml` to check, download and update WRDS tables for one
+  or more chapters. Omit the chapter to select all chapters. Both download
+  functions support offline previews with `dry_run = TRUE`.
 * `get_test_scores()` and `test_scores` now use integers for school grades.
   The observations in `test_scores` are unchanged.
 * Refreshed `apple_events` through September 2026 (76 events), adding 17 recent

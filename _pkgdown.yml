@@ -46,6 +46,7 @@ reference:
       - get_me_breakpoints
       - get_size_rets_monthly
       - get_got_data
+      - check_data
       - load_parquet
       - pg_to_parquet
       - duckdb_to_parquet

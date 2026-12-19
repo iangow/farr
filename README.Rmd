@@ -34,3 +34,41 @@ And the development version from [GitHub](https://github.com/) with:
 # install.packages("devtools")
 devtools::install_github("iangow/farr")
 ```
+
+## WRDS data for the chapter templates
+
+In the development version, you can check which WRDS tables you have
+for a particular chapter and download the ones you need.
+Install `RcppTOML` and the development version of `db2pq` for these functions.
+
+``` r
+install.packages("RcppTOML")
+devtools::install_github("iangow/db2pqr")
+```
+
+Open the project containing `data_manifest.toml` and run the following
+in the R console. For example, Chapter 14 uses `pead-pq.qmd`.
+Set `DATA_DIR` to the folder containing your schema folders, as for
+`load_parquet()`. For a new repository, you can use
+`Sys.setenv(DATA_DIR = "./data")` for this session.
+
+``` r
+library(farr)
+check_data("pead")
+fetch_data("pead", dry_run = TRUE)
+```
+
+These calls work offline. Check the folder before downloading anything.
+If you need to set up WRDS access, run `db2pq::wrds_check_credentials()`
+in the R console. Then download missing tables and check the files again.
+
+``` r
+fetch_data("pead")
+check_data("pead")
+```
+
+Use `update_data("pead", archive = TRUE)` to check for newer versions and
+keep a copy of each file replaced. You can also supply several chapters,
+as in `check_data(c("pead", "event-studies"))`, or omit the chapter to
+select all chapters. The functions leave unreadable files unchanged.
+Some chapters have additional data requirements, such as SEC filing indexes.

@@ -37,6 +37,8 @@ Depends:
     R (>= 3.5.0)
 Suggests: 
     arrow,
+    db2pq (>= 0.0.4.9000),
+    RcppTOML,
     RPostgres,
     duckdb,
     knitr,
