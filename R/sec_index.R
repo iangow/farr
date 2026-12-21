@@ -239,10 +239,17 @@ sec_require_arrow <- function() {
     }
 }
 
-sec_read_parquet_vintage <- function(path) {
+sec_read_parquet_metadata <- function(path) {
     sec_require_arrow()
-    metadata <- arrow::ParquetFileReader$create(path)$GetSchema()$metadata
-    sec_parse_vintage(metadata[["last_modified"]])
+    # Close the non-mapped stream before the Parquet file is replaced.
+    # On Windows, an open memory mapping can prevent replacement.
+    file <- arrow::ReadableFile$create(path)
+    on.exit(file$close())
+    arrow::ParquetFileReader$create(file, mmap = FALSE)$GetSchema()$metadata
+}
+
+sec_read_parquet_vintage <- function(path) {
+    sec_parse_vintage(sec_read_parquet_metadata(path)[["last_modified"]])
 }
 
 sec_check_archive <- function(archive) {
@@ -274,7 +281,7 @@ sec_index_directory <- function(data_dir, schema) {
         grepl("[/\\\\]", schema)) {
         stop("`schema` must be a single directory name.", call. = FALSE)
     }
-    file.path(normalizePath(path.expand(data_dir), mustWork = FALSE), schema)
+    file.path(normalizePath(path.expand(data_dir), winslash = "/", mustWork = FALSE), schema)
 }
 
 sec_index_path <- function(year, quarter, data_dir, schema) {
@@ -407,7 +414,7 @@ sec_write_parquet <- function(data, path, vintage) {
 }
 
 sec_validate_parquet <- function(path, vintage, rows) {
-    table <- arrow::read_parquet(path, as_data_frame = FALSE)
+    table <- arrow::read_parquet(path, as_data_frame = FALSE, mmap = FALSE)
     expected <- c("company_name", "form_type", "cik", "date_filed", "file_name")
     if (!identical(table$schema$names, expected) || table$num_rows != rows) {
         stop("Staged SEC index has incorrect columns or row count.")

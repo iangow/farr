@@ -94,7 +94,7 @@ test_that("metadata reads aware timestamps and treats unknown vintages as missin
     data <- data$ReplaceSchemaMetadata(list(custom = "retained"))
     path <- file.path(directory, "custom.parquet")
     sec_write_parquet(data, path, utc)
-    expect_identical(arrow::ParquetFileReader$create(path)$GetSchema()$metadata$custom, "retained")
+    expect_identical(sec_read_parquet_metadata(path)$custom, "retained")
     expect_equal(sec_read_parquet_vintage(path), utc)
 })
 
@@ -135,7 +135,7 @@ test_that("downloads produce typed Parquet, status records, and lazy DuckDB tabl
     expect_true(is.na(result$error))
     expect_true(is.na(result$archive_path))
     expect_equal(result$last_modified, sec_parse_vintage("2022-04-03T02:15:30Z"))
-    expect_equal(arrow::read_parquet(result$path), sec_parse_company(sec_fixture()))
+    expect_equal(arrow::read_parquet(result$path, mmap = FALSE), sec_parse_company(sec_fixture()))
     sec_validate_parquet(result$path, result$last_modified, 1L)
     expect_length(list.files(dirname(result$path), all.files = TRUE, pattern = "lock|sec-index"), 0L)
     skip_if_not_installed("duckdb")
@@ -177,7 +177,7 @@ test_that("updates and forced downloads do not archive by default", {
     sec_mock_http()
     updated <- sec_index_update(2022, 2, data_dir = directory, user_agent = "test", report = "none")
     expect_identical(updated$status, "updated")
-    expect_identical(arrow::read_parquet(path)$company_name, "CAFÉ INC")
+    expect_identical(arrow::read_parquet(path, mmap = FALSE)$company_name, "CAFÉ INC")
     expect_true(is.na(updated$archive_path))
     archive_dir <- file.path(directory, "edgar", "archive")
     expect_false(dir.exists(archive_dir))
@@ -209,7 +209,7 @@ test_that("archiving is optional for batch updates and respects the selected sch
     archived <- sec_index_update_all(directory, schema = "filings", user_agent = "test",
                                      report = "none", archive = TRUE)
     expect_identical(archived$status, "updated")
-    expect_identical(dirname(archived$archive_path), normalizePath(file.path(directory, "filings", "archive")))
+    expect_identical(dirname(archived$archive_path), normalizePath(file.path(directory, "filings", "archive"), winslash = "/"))
     expect_identical(sec_checksum(archived$archive_path), checksum)
     expect_false(dir.exists(file.path(directory, "edgar")))
 })
@@ -246,7 +246,7 @@ test_that("unknown vintages are refreshed, archived distinctly, and never merely
         expect_identical(updated$status, "updated")
         expect_match(updated$archive_path, "unknown_modified_")
         expect_identical(sec_checksum(updated$archive_path), before)
-        expect_identical(arrow::read_parquet(path)$company_name, "CAFÉ INC")
+        expect_identical(arrow::read_parquet(path, mmap = FALSE)$company_name, "CAFÉ INC")
         archives <- c(archives, updated$archive_path)
     }
     expect_length(unique(archives), 2L)
@@ -268,8 +268,8 @@ test_that("timestamp archive collisions preserve every distinct version", {
         archives <- c(archives, updated$archive_path)
     }
     expect_length(unique(archives), 2L)
-    expect_identical(arrow::read_parquet(archives[1])$company_name, "ONE")
-    expect_identical(arrow::read_parquet(archives[2])$company_name, "TWO")
+    expect_identical(arrow::read_parquet(archives[1], mmap = FALSE)$company_name, "ONE")
+    expect_identical(arrow::read_parquet(archives[2], mmap = FALSE)$company_name, "TWO")
 })
 
 test_that("download, parse, validation, archive and replacement failures retain the active file", {
@@ -342,7 +342,7 @@ test_that("locks and external changes prevent replacement", {
     expect_identical(changed$status, "failed")
     expect_match(changed$error, "Active SEC index changed")
     expect_equal(changed$last_modified, sec_parquet_last_modified(2022, 2, data_dir = directory))
-    expect_identical(arrow::read_parquet(path)$company_name, "OTHER WRITER")
+    expect_identical(arrow::read_parquet(path, mmap = FALSE)$company_name, "OTHER WRITER")
 })
 
 test_that("local listing excludes archives and has a stable empty schema", {
@@ -362,7 +362,7 @@ test_that("local listing excludes archives and has a stable empty schema", {
     expect_equal(nrow(listed), 1L)
     expect_identical(listed$year, 2022L)
     expect_identical(listed$quarter, 2L)
-    expect_identical(listed$path, normalizePath(path))
+    expect_identical(listed$path, normalizePath(path, winslash = "/"))
     expect_true(is.na(listed$last_modified))
 })
 
@@ -435,7 +435,7 @@ test_that("skipped files count as unchanged and retain local metadata without SE
     expect_identical(dplyr::count(result, status), tibble::tibble(status = "unchanged", n = 4L))
     expected <- sec_time(vapply(rev(stamps), function(stamp) as.numeric(sec_parse_vintage(stamp)), numeric(1)))
     expect_equal(result$last_modified, expected)
-    expect_identical(result$path, normalizePath(rev(paths)))
+    expect_identical(result$path, normalizePath(rev(paths), winslash = "/"))
     expect_true(all(is.na(result$error)))
     expect_true(all(is.na(result$archive_path)))
     expect_identical(sec_checksum(paths), before)
@@ -548,9 +548,9 @@ test_that("Python string and large_string fixtures are readable in R", {
         path <- test_path("fixtures", "sec-index", paste0("python-", type, ".parquet"))
         expected <- sec_parse_vintage("2022-04-03T02:15:30Z")
         expect_equal(sec_read_parquet_vintage(path), expected)
-        expect_equal(arrow::read_parquet(path), sec_parse_company(sec_fixture()))
+        expect_equal(arrow::read_parquet(path, mmap = FALSE), sec_parse_company(sec_fixture()))
         sec_validate_parquet(path, expected, 1L)
-        expect_identical(arrow::ParquetFileReader$create(path)$GetSchema()$metadata$fixture_note,
+        expect_identical(sec_read_parquet_metadata(path)$fixture_note,
                          "Synthetic café fixture")
     }
 })
