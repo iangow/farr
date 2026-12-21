@@ -1,6 +1,6 @@
 Package: farr
 Title: Data and Code for Empirical Research in Accounting
-Version: 1.1.1.9000
+Version: 1.2.0
 Authors@R: 
     person(given = "Ian",
            family = "Gow",
@@ -37,7 +37,7 @@ Depends:
     R (>= 3.5.0)
 Suggests: 
     arrow,
-    db2pq (>= 0.0.4.9000),
+    db2pq (>= 0.0.5),
     RcppTOML,
     RPostgres,
     duckdb,

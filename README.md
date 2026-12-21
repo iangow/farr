@@ -29,13 +29,13 @@ devtools::install_github("iangow/farr")
 
 ## WRDS data for the chapter templates
 
-In the development version, you can check which WRDS tables you have for
+With `farr` 1.2.0 or later, you can check which WRDS tables you have for
 a particular chapter and download the ones you need. Install `RcppTOML`
-and the development version of `db2pq` for these functions.
+to read the chapter manifest and `db2pq` 0.0.5 or later to work with
+WRDS tables.
 
 ``` r
-install.packages("RcppTOML")
-devtools::install_github("iangow/db2pqr")
+install.packages(c("RcppTOML", "db2pq"))
 ```
 
 Open the project containing `data_manifest.toml` and run the following

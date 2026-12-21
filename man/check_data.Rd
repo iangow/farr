@@ -71,7 +71,7 @@ executable commands.
 
 Reading the manifest requires \code{RcppTOML}. Chapters with no WRDS tables
 need no data directory, credentials or \code{db2pq} installation. Other chapters
-require \code{db2pq} version 0.0.4.9000 or later. Configure download credentials
+require \code{db2pq} version 0.0.5 or later. Configure download credentials
 with \code{\link[db2pq:wrds_check_credentials]{db2pq::wrds_check_credentials()}} in the R console if necessary.
 These functions cover WRDS tables only. Some chapters use additional
 inputs such as SEC filing indexes.
@@ -79,7 +79,7 @@ inputs such as SEC filing indexes.
 \examples{
 if (requireNamespace("RcppTOML", quietly = TRUE) &&
     requireNamespace("db2pq", quietly = TRUE) &&
-    utils::packageVersion("db2pq") >= "0.0.4.9000") {
+    utils::packageVersion("db2pq") >= "0.0.5") {
     manifest <- tempfile(fileext = ".toml")
     writeLines(c('[[wrds]]', 'tables = ["comp.funda", "comp.company"]',
                  '[chapters]', 'r-intro = []',

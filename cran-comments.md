@@ -1,42 +1,25 @@
-## Reason for this early update
+## Resubmission of farr 1.2.0
 
-farr 1.1.0 was published on CRAN on 2026-10-16. This patch is being submitted
-so soon because of an upstream compatibility change in DuckDB 2.0.0.
+This update adds SEC quarterly index tools and optional chapter-level WRDS
+data checks and downloads. It also updates the Apple events data. The
+maintainer is unchanged.
 
-On 2026-10-21, the DuckDB maintainer reported 12 failing farr tests in a
-reverse-dependency check immediately before submitting DuckDB 2.0.0 to CRAN:
-<https://github.com/iangow/farr/issues/34>.
+The December 20 submission passed the Debian pretest. On Windows, open
+memory mappings prevented replacement of SEC Parquet files, and several
+tests compared paths with different separators. The SEC code now closes
+the metadata input file explicitly, disables memory mapping during
+validation and uses consistent path separators.
 
-With its default settings, DuckDB 2.0.0 returns NaN for the logarithm of a
-negative number instead of raising an error. farr previously relied on that
-error to reject returns below -1. This update adds an explicit check without
-changing the user's DuckDB settings. It preserves complete-loss and
-missing-value handling, and does not change the public API or packaged data.
+## Checks
 
-## Additional checks
-
-* Local macOS arm64, R 4.6.1: `R CMD check --as-cran --run-donttest`
-  completed with 0 errors, 0 warnings and 1 NOTE, both with DuckDB 1.5.6
-  and with the DuckDB 2.0.0 release candidate. These checks included the
-  internet-dependent help examples and PDF manual.
-* Windows Server 2022 x64, R-devel (2026-10-20 r90728 ucrt): win-builder
-  completed with 0 errors, 0 warnings and 1 NOTE.
-  <https://win-builder.r-project.org/ygPqaJDmAqcS/00check.log>
-* The only notes concern the recent previous release: "Days since last
-  update: 5" locally and "Days since last update: 6" on Windows. The reason
-  for this early compatibility update is explained above.
-* The full local suite passed 571 assertions with no failures or warnings,
-  including synthetic DuckDB 2.0.0 and PostgreSQL fixtures. Two live-download
-  tests were skipped in that run.
-* The focused cumulative-return tests also passed 130 assertions with the
-  current CRAN release of DuckDB, 1.5.6.
-* Invalid stock, market and size-portfolio returns are tested with DuckDB's
-  `ieee_floating_point_ops` setting both enabled and disabled, including
-  windows containing complete losses or missing values. The tests verify
-  that the connection setting is preserved.
-* DuckDB 2.0.0 was tested using the maintainer's r-universe release candidate
-  (R package version 1.99.99.9001, engine version v2.0.0).
-
-## Reverse dependencies
-
-The current CRAN package page lists no reverse dependencies.
+* On Windows Server 2022, R-devel r91115, the December 20 win-builder run
+  with these SEC changes passed all tests. The only warning concerned
+  three exports introduced in db2pq 0.0.5. The Windows binary repository
+  still listed db2pq 0.0.4 at the time.
+* The current source uses db2pq >= 0.0.5 consistently in Suggests, runtime
+  checks, examples and tests. Checking the same source with db2pq 0.0.4
+  reproduced the missing-export warning. With 0.0.5 the warning cleared.
+* On macOS arm64 with R 4.6.1 and db2pq 0.0.5, R CMD check --as-cran
+  completed with 0 errors, 0 warnings and 0 notes. The test suite passed
+  750 assertions. Two tests were skipped on CRAN and 27 required a
+  separate PostgreSQL test database.

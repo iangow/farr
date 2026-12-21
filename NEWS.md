@@ -1,4 +1,6 @@
-# farr (development version)
+# farr 1.2.0
+* SEC index checks and updates close Parquet readers before replacing files
+  and return consistent paths on Windows.
 * `check_data()`, `fetch_data()` and `update_data()` use the project's
   `data_manifest.toml` to check, download and update WRDS tables for one
   or more chapters. Omit the chapter to select all chapters. Both download

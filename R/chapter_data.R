@@ -27,7 +27,7 @@
 #'
 #' Reading the manifest requires `RcppTOML`. Chapters with no WRDS tables
 #' need no data directory, credentials or `db2pq` installation. Other chapters
-#' require `db2pq` version 0.0.4.9000 or later. Configure download credentials
+#' require `db2pq` version 0.0.5 or later. Configure download credentials
 #' with [db2pq::wrds_check_credentials()] in the R console if necessary.
 #' These functions cover WRDS tables only. Some chapters use additional
 #' inputs such as SEC filing indexes.
@@ -41,7 +41,7 @@
 #' @examples
 #' if (requireNamespace("RcppTOML", quietly = TRUE) &&
 #'     requireNamespace("db2pq", quietly = TRUE) &&
-#'     utils::packageVersion("db2pq") >= "0.0.4.9000") {
+#'     utils::packageVersion("db2pq") >= "0.0.5") {
 #'     manifest <- tempfile(fileext = ".toml")
 #'     writeLines(c('[[wrds]]', 'tables = ["comp.funda", "comp.company"]',
 #'                  '[chapters]', 'r-intro = []',
@@ -141,8 +141,8 @@ chapter_plan <- function(chapter, manifest, data_dir) {
     tables <- unlist(lapply(groups, `[[`, "tables"), use.names = FALSE)
     if (!length(tables)) return(list(tables = character()))
     if (!requireNamespace("db2pq", quietly = TRUE) ||
-        utils::packageVersion("db2pq") < "0.0.4.9000") {
-        stop("Install db2pq 0.0.4.9000 or later from iangow/db2pqr for WRDS tables.",
+        utils::packageVersion("db2pq") < "0.0.5") {
+        stop("Install db2pq 0.0.5 or later to work with WRDS tables.",
              call. = FALSE)
     }
     if (!is.character(data_dir) || length(data_dir) != 1L || is.na(data_dir) ||
