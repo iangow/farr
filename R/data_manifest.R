@@ -6,9 +6,6 @@ chapter_groups <- function(chapter, manifest) {
         stop("Open the project containing data_manifest.toml or supply its path in `manifest`.",
              call. = FALSE)
     }
-    if (!requireNamespace("RcppTOML", quietly = TRUE)) {
-        stop('Run install.packages("RcppTOML") to read the chapter manifest.', call. = FALSE)
-    }
     data <- tryCatch(RcppTOML::parseTOML(manifest), error = function(e) {
         stop("Cannot parse ", manifest, ": ", conditionMessage(e), call. = FALSE)
     })

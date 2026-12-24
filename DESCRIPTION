@@ -32,13 +32,13 @@ Imports:
     lubridate,
     rpart,
     httr2 (>= 1.0.0),
-    xml2
+    xml2,
+    RcppTOML
 Depends: 
     R (>= 3.5.0)
 Suggests: 
     arrow,
     db2pq (>= 0.0.5),
-    RcppTOML,
     RPostgres,
     duckdb,
     knitr,

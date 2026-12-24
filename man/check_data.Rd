@@ -77,8 +77,7 @@ These functions cover WRDS tables only. Some chapters use additional
 inputs such as SEC filing indexes.
 }
 \examples{
-if (requireNamespace("RcppTOML", quietly = TRUE) &&
-    requireNamespace("db2pq", quietly = TRUE) &&
+if (requireNamespace("db2pq", quietly = TRUE) &&
     utils::packageVersion("db2pq") >= "0.0.5") {
     manifest <- tempfile(fileext = ".toml")
     writeLines(c('[[wrds]]', 'tables = ["comp.funda", "comp.company"]',

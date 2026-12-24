@@ -18,7 +18,6 @@ chapter_manifest <- function(root, lines = NULL) {
 }
 
 test_that("chapters without WRDS tables need only a manifest", {
-    skip_if_not_installed("RcppTOML")
     root <- withr::local_tempdir()
     withr::local_dir(root)
     withr::local_envvar(DATA_DIR = NA_character_)
@@ -36,7 +35,6 @@ test_that("chapters without WRDS tables need only a manifest", {
 
 test_that("a missing manifest and unknown chapters give actionable errors", {
     expect_error(check_data(manifest = tempfile()), "data_manifest.toml")
-    skip_if_not_installed("RcppTOML")
     manifest <- chapter_manifest(withr::local_tempdir())
     expect_error(fetch_data(c("pead", "unknown"), manifest = manifest), "Unknown chapter: unknown")
     expect_error(update_data(character(), manifest = manifest), "chapter names")
@@ -47,7 +45,6 @@ test_that("a missing manifest and unknown chapters give actionable errors", {
 })
 
 test_that("invalid manifest entries fail before any transfer", {
-    skip_if_not_installed("RcppTOML")
     root <- withr::local_tempdir()
     bad <- function(lines) {
         fetch_data(manifest = chapter_manifest(root, lines), data_dir = root)
@@ -70,7 +67,6 @@ test_that("invalid manifest entries fail before any transfer", {
 })
 
 test_that("previews combine direct and helper tables once and preserve group order", {
-    skip_if_not_installed("RcppTOML")
     skip_if_not_installed("db2pq", "0.0.5")
     root <- withr::local_tempdir()
     withr::local_dir(root)
@@ -98,7 +94,6 @@ test_that("previews combine direct and helper tables once and preserve group ord
 })
 
 test_that("local files determine what fetches and updates will touch", {
-    skip_if_not_installed("RcppTOML")
     skip_if_not_installed("db2pq", "0.0.5")
     skip_if_not_installed("arrow")
     root <- withr::local_tempdir()
@@ -123,7 +118,6 @@ test_that("local files determine what fetches and updates will touch", {
 })
 
 test_that("downloads receive the intended column types and updates respect archive", {
-    skip_if_not_installed("RcppTOML")
     skip_if_not_installed("db2pq", "0.0.5")
     skip_if_not_installed("arrow")
     root <- withr::local_tempdir()

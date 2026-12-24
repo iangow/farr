@@ -1,4 +1,6 @@
 # farr 1.2.0
+* `RcppTOML` is now a required dependency, so installing `farr` also installs
+  the parser used by the chapter data commands.
 * SEC index checks and updates close Parquet readers before replacing files
   and return consistent paths on Windows.
 * `check_data()`, `fetch_data()` and `update_data()` use the project's

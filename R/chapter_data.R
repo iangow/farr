@@ -39,8 +39,7 @@
 #'   `downloaded` for new files. Previews report `planned` for each proposed
 #'   transfer or update check. A chapter without WRDS tables returns zero rows.
 #' @examples
-#' if (requireNamespace("RcppTOML", quietly = TRUE) &&
-#'     requireNamespace("db2pq", quietly = TRUE) &&
+#' if (requireNamespace("db2pq", quietly = TRUE) &&
 #'     utils::packageVersion("db2pq") >= "0.0.5") {
 #'     manifest <- tempfile(fileext = ".toml")
 #'     writeLines(c('[[wrds]]', 'tables = ["comp.funda", "comp.company"]',
