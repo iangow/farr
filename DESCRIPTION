@@ -1,6 +1,6 @@
 Package: farr
 Title: Data and Code for Empirical Research in Accounting
-Version: 1.2.0
+Version: 1.2.0.9000
 Authors@R: 
     person(given = "Ian",
            family = "Gow",
@@ -32,13 +32,12 @@ Imports:
     lubridate,
     rpart,
     httr2 (>= 1.0.0),
-    xml2,
-    RcppTOML
+    xml2
 Depends: 
     R (>= 3.5.0)
 Suggests: 
     arrow,
-    db2pq (>= 0.0.5),
+    db2pq (>= 0.0.5.9001),
     RPostgres,
     duckdb,
     knitr,

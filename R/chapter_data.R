@@ -18,19 +18,15 @@
 #'   directory for its schema. Passed to [db2pq::wrds_update_pq()].
 #'
 #' @details
-#' The project supplies a TOML file with a `[chapters]` section listing
-#' `schema.table` names for each chapter. The optional `[helpers]` section
-#' adds tables read inside functions. Each `[[wrds]]` group lists `tables` in
-#' download order. A single-table group can set column types using
-#' `options = ["--col-type", "lpermno=int32"]`. The manifest cannot supply
-#' executable commands.
+#' These functions delegate to [db2pq::check_data()], [db2pq::fetch_data()] and
+#' [db2pq::update_data()], using the manifest's `[chapters]` section. Only the
+#' `farr` wrappers translate template filenames to chapter names. See
+#' [db2pq::check_data()] for the manifest format and file-handling behavior.
 #'
-#' Reading the manifest requires `RcppTOML`. Chapters with no WRDS tables
-#' need no data directory, credentials or `db2pq` installation. Other chapters
-#' require `db2pq` version 0.0.5 or later. Configure download credentials
-#' with [db2pq::wrds_check_credentials()] in the R console if necessary.
-#' These functions cover WRDS tables only. Some chapters use additional
-#' inputs such as SEC filing indexes.
+#' Install the GitHub version of `db2pq` (>= 0.0.5.9001) to use these functions.
+#' Configure download credentials with [db2pq::wrds_check_credentials()] locally.
+#' Chapters with no WRDS tables need no data directory or credentials.
+#' Some chapters use additional inputs such as SEC filing indexes.
 #'
 #' @return A tibble with one row per distinct table in download order and
 #'   columns `schema`, `table`, `status` and `path`. Checks and completed updates
@@ -40,7 +36,7 @@
 #'   transfer or update check. A chapter without WRDS tables returns zero rows.
 #' @examples
 #' if (requireNamespace("db2pq", quietly = TRUE) &&
-#'     utils::packageVersion("db2pq") >= "0.0.5") {
+#'     utils::packageVersion("db2pq") >= "0.0.5.9001") {
 #'     manifest <- tempfile(fileext = ".toml")
 #'     writeLines(c('[[wrds]]', 'tables = ["comp.funda", "comp.company"]',
 #'                  '[chapters]', 'r-intro = []',
@@ -54,32 +50,19 @@
 #' @export
 check_data <- function(chapter = NULL, data_dir = Sys.getenv("DATA_DIR"),
                        manifest = "data_manifest.toml") {
-    plan <- chapter_plan(chapter, manifest, data_dir)
-    if (!length(plan$tables)) return(no_wrds_tables())
-    result <- chapter_files(plan)
-    if (any(result$status == "missing")) {
-        preview <- match.call()
-        preview[[1L]] <- quote(farr::fetch_data)
-        preview$dry_run <- TRUE
-        message("Missing tables in ", plan$root, ". Check the folder, then preview with\n",
-                paste(deparse(preview), collapse = "\n"))
-    }
-    result
+    require_chapter_db2pq()
+    db2pq::check_data(dataset = chapter_key(chapter), data_dir = data_dir,
+                      manifest = manifest, section = "chapters")
 }
 
 #' @rdname check_data
 #' @export
 fetch_data <- function(chapter = NULL, dry_run = FALSE, data_dir = Sys.getenv("DATA_DIR"),
                        manifest = "data_manifest.toml", wrds_id = NULL) {
-    check_flag(dry_run, "dry_run")
-    plan <- chapter_plan(chapter, manifest, data_dir)
-    if (!length(plan$tables)) return(no_wrds_tables())
-    result <- dplyr::bind_rows(lapply(plan$groups, function(group) {
-        db2pq::wrds_fetch_pq(group$tables, data_dir = plan$root, dry_run = dry_run,
-                             wrds_id = wrds_id, col_types = group$col_types)
-    }))
-    report_unreadable(result)
-    result
+    require_chapter_db2pq()
+    db2pq::fetch_data(dataset = chapter_key(chapter), dry_run = dry_run,
+                      data_dir = data_dir, manifest = manifest, wrds_id = wrds_id,
+                      section = "chapters")
 }
 
 #' @rdname check_data
@@ -87,71 +70,24 @@ fetch_data <- function(chapter = NULL, dry_run = FALSE, data_dir = Sys.getenv("D
 update_data <- function(chapter = NULL, archive = FALSE, dry_run = FALSE,
                         data_dir = Sys.getenv("DATA_DIR"), manifest = "data_manifest.toml",
                         wrds_id = NULL) {
-    check_flag(archive, "archive")
-    check_flag(dry_run, "dry_run")
-    plan <- chapter_plan(chapter, manifest, data_dir)
-    if (!length(plan$tables)) return(no_wrds_tables())
-    files <- chapter_files(plan)
-    eligible <- files$status != "unreadable"
-    if (dry_run) {
-        files$status[eligible] <- "planned"
-        return(files)
+    require_chapter_db2pq()
+    db2pq::update_data(dataset = chapter_key(chapter), archive = archive,
+                       dry_run = dry_run, data_dir = data_dir, manifest = manifest,
+                       wrds_id = wrds_id, section = "chapters")
+}
+
+chapter_key <- function(chapter) {
+    if (is.null(chapter)) return(NULL)
+    if (!is.character(chapter) || !length(chapter) || anyNA(chapter) || any(!nzchar(chapter))) {
+        stop("Supply one or more chapter names.", call. = FALSE)
     }
-    for (group in plan$groups) {
-        for (i in which(eligible & plan$tables %in% group$tables)) {
-            db2pq::wrds_update_pq(files$table[i], files$schema[i], data_dir = plan$root,
-                                  archive = archive, wrds_id = wrds_id,
-                                  col_types = group$col_types)
-        }
-    }
-    # wrds_update_pq() returns the same path for a skip and a replacement.
-    # Recheck the actual files instead of inferring a transfer from the path.
-    chapter_files(plan, report = FALSE)
+    sub("(-pq)?[.]qmd$", "", chapter)
 }
 
-check_flag <- function(value, name) {
-    if (!is.logical(value) || length(value) != 1L || is.na(value)) {
-        stop("`", name, "` must be TRUE or FALSE.", call. = FALSE)
-    }
-}
-
-no_wrds_tables <- function() {
-    message("No WRDS tables required.")
-    tibble::tibble(schema = character(), table = character(),
-                   status = character(), path = character())
-}
-
-chapter_files <- function(plan, report = TRUE) {
-    files <- db2pq::pq_check(plan$tables, data_dir = plan$root)
-    if (report) report_unreadable(files)
-    files[c("schema", "table", "status", "path")]
-}
-
-report_unreadable <- function(files) {
-    bad <- files$status == "unreadable"
-    if (any(bad)) {
-        message("Unreadable files left unchanged: ",
-                paste(paste(files$schema[bad], files$table[bad], sep = "."), collapse = ", "))
-    }
-}
-
-chapter_plan <- function(chapter, manifest, data_dir) {
-    groups <- chapter_groups(chapter, manifest)
-    tables <- unlist(lapply(groups, `[[`, "tables"), use.names = FALSE)
-    if (!length(tables)) return(list(tables = character()))
+require_chapter_db2pq <- function() {
     if (!requireNamespace("db2pq", quietly = TRUE) ||
-        utils::packageVersion("db2pq") < "0.0.5") {
-        stop("Install db2pq 0.0.5 or later to work with WRDS tables.",
+        utils::packageVersion("db2pq") < "0.0.5.9001") {
+        stop('Install db2pq 0.0.5.9001 or later with pak::pak("iangow/db2pqr").',
              call. = FALSE)
     }
-    if (!is.character(data_dir) || length(data_dir) != 1L || is.na(data_dir) ||
-        !nzchar(trimws(data_dir))) {
-        stop("Set DATA_DIR or supply a nonempty `data_dir` for these WRDS tables.",
-             call. = FALSE)
-    }
-    root <- db2pq::pq_data_dir_info(data_dir)$data_dir
-    if (file.exists(root) && !dir.exists(root)) {
-        stop("The data directory points to a file.", call. = FALSE)
-    }
-    list(groups = groups, tables = tables, root = root)
 }

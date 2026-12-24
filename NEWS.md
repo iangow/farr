@@ -1,3 +1,13 @@
+# farr (development version)
+* Chapter data commands now delegate manifest parsing and file operations to
+  `db2pq` (>= 0.0.5.9001). Template filename aliases remain supported in `farr`.
+  `RcppTOML` is now a dependency of `db2pq` rather than a direct dependency here.
+* Release coordination: development `farr` 1.2.0.9000 requires development
+  `db2pq` >= 0.0.5.9001, which is not yet on CRAN. For the planned early-2027
+  updates, release `db2pq` first and wait for its Windows binaries before
+  releasing the dependent `farr`. The older `farr` 1.2.0 source at `7da3adb`
+  remains compatible with CRAN `db2pq` 0.0.5 and the newer `db2pq` API.
+
 # farr 1.2.0
 * `RcppTOML` is now a required dependency, so installing `farr` also installs
   the parser used by the chapter data commands.

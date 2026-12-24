@@ -29,14 +29,19 @@ devtools::install_github("iangow/farr")
 
 ## WRDS data for the chapter templates
 
-With `farr` 1.2.0 or later, you can check which WRDS tables you have for
-a particular chapter and download the ones you need. Install `RcppTOML`
-to read the chapter manifest and `db2pq` 0.0.5 or later to work with
-WRDS tables.
+The development version (`farr` 1.2.0.9000) delegates these commands to
+`db2pq` >= 0.0.5.9001, which is not yet on CRAN. Install both packages
+from GitHub; `db2pq` installs its required TOML parser automatically.
 
-``` r
-install.packages(c("RcppTOML", "db2pq"))
+```r
+# install.packages("pak")
+pak::pak(c("iangow/db2pqr", "iangow/farr"))
 ```
+
+The earlier `farr` 1.2.0 source at commit `7da3adb` works with CRAN
+`db2pq` 0.0.5 and with newer `db2pq` versions. For the planned early-2027
+CRAN updates, release `db2pq` first, wait for its Windows binaries, then
+release the dependent `farr` update.
 
 Open the project containing `data_manifest.toml` and run the following
 in the R console. For example, Chapter 14 uses `pead-pq.qmd`. Set

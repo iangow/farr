@@ -62,23 +62,19 @@ missing tables. \code{\link[=update_data]{update_data()}} also checks WRDS for n
 existing tables. All three functions leave unreadable files alone.
 }
 \details{
-The project supplies a TOML file with a \verb{[chapters]} section listing
-\code{schema.table} names for each chapter. The optional \verb{[helpers]} section
-adds tables read inside functions. Each \verb{[[wrds]]} group lists \code{tables} in
-download order. A single-table group can set column types using
-\verb{options = ["--col-type", "lpermno=int32"]}. The manifest cannot supply
-executable commands.
+These functions delegate to \code{\link[db2pq:check_data]{db2pq::check_data()}}, \code{\link[db2pq:fetch_data]{db2pq::fetch_data()}} and
+\code{\link[db2pq:update_data]{db2pq::update_data()}}, using the manifest's \code{[chapters]} section. Only the
+\code{farr} wrappers translate template filenames to chapter names. See
+\code{\link[db2pq:check_data]{db2pq::check_data()}} for the manifest format and file-handling behavior.
 
-Reading the manifest requires \code{RcppTOML}. Chapters with no WRDS tables
-need no data directory, credentials or \code{db2pq} installation. Other chapters
-require \code{db2pq} version 0.0.5 or later. Configure download credentials
-with \code{\link[db2pq:wrds_check_credentials]{db2pq::wrds_check_credentials()}} in the R console if necessary.
-These functions cover WRDS tables only. Some chapters use additional
-inputs such as SEC filing indexes.
+Install the GitHub version of \code{db2pq} (>= 0.0.5.9001) to use these functions.
+Configure download credentials with \code{\link[db2pq:wrds_check_credentials]{db2pq::wrds_check_credentials()}} locally.
+Chapters with no WRDS tables need no data directory or credentials.
+Some chapters use additional inputs such as SEC filing indexes.
 }
 \examples{
 if (requireNamespace("db2pq", quietly = TRUE) &&
-    utils::packageVersion("db2pq") >= "0.0.5") {
+    utils::packageVersion("db2pq") >= "0.0.5.9001") {
     manifest <- tempfile(fileext = ".toml")
     writeLines(c('[[wrds]]', 'tables = ["comp.funda", "comp.company"]',
                  '[chapters]', 'r-intro = []',
