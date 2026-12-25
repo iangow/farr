@@ -92,7 +92,5 @@ training <- data.frame(x = 1:8, y = factor(c(rep(0, 4), rep(1, 4))))
 control <- rpart::rpart.control(minsplit = 2, minbucket = 1, cp = 0, xval = 0)
 fit <- rusboost(y ~ x, training, size = 3, rus = FALSE, control = control)
 predict(fit, training, type = "prob")
-#> [1] 0 0 0 0 1 1 1 1
 predict(fit, training, type = "class")
-#> [1] -1 -1 -1 -1  1  1  1  1
 ```

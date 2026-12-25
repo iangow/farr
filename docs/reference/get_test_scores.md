@@ -48,13 +48,4 @@ indicators, and simulated test scores. If `include_unobservables` is
 set.seed(2021)
 library(dplyr, warn.conflicts = FALSE)
 get_test_scores() %>% head()
-#> # A tibble: 6 × 6
-#>      id grade post  treat score grade_effect
-#>   <int> <dbl> <lgl> <lgl> <dbl>        <dbl>
-#> 1     1     5 FALSE TRUE   498.           80
-#> 2     1     6 FALSE TRUE   513.           98
-#> 3     1     7 TRUE  TRUE   521.          103
-#> 4     1     8 TRUE  TRUE   552.          119
-#> 5     2     5 FALSE TRUE   480.           80
-#> 6     2     6 FALSE TRUE   515.           98
 ```

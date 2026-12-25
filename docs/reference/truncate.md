@@ -37,7 +37,5 @@ quantiles replaced by `NA`.
 ``` r
 trunced <- truncate(1:100, prob = 0.05)
 min(trunced, na.rm = TRUE)
-#> [1] 6
 max(trunced, na.rm = TRUE)
-#> [1] 95
 ```

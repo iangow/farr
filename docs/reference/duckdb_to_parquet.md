@@ -57,15 +57,4 @@ if (requireNamespace("duckdb", quietly = TRUE)) {
     dplyr::collect(loaded)
   })
 }
-#> duckdb is storing downloaded extensions and secrets under ~/.duckdb:
-#> ℹ /Users/igow/.duckdb
-#> This persists across sessions and is shared with the DuckDB CLI and other clients.
-#> ℹ Run duckdb(shared_home = FALSE) to use a temporary directory instead.
-#> ℹ See ?duckdb_storage for details and alternatives.
-#> # A tibble: 3 × 2
-#>      id value
-#>   <int> <dbl>
-#> 1     1    10
-#> 2     2    20
-#> 3     3    30
 ```

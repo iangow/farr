@@ -30,12 +30,29 @@ Helpers that retrieve external data or convert database outputs.
 - [`get_got_data()`](https://iangow.github.io/farr/reference/get_got_data.md)
   : Generate simulated data as described in Gow, Ormazabal and Taylor
   (2010).
+- [`check_data()`](https://iangow.github.io/farr/reference/check_data.md)
+  [`fetch_data()`](https://iangow.github.io/farr/reference/check_data.md)
+  [`update_data()`](https://iangow.github.io/farr/reference/check_data.md)
+  : Check, fetch or update the WRDS tables for a chapter
 - [`load_parquet()`](https://iangow.github.io/farr/reference/load_parquet.md)
   : Function to load parquet file into database.
 - [`pg_to_parquet()`](https://iangow.github.io/farr/reference/pg_to_parquet.md)
   : Save WRDS table as parquet file.
 - [`duckdb_to_parquet()`](https://iangow.github.io/farr/reference/duckdb_to_parquet.md)
   : Export a DuckDB-backed lazy table to Parquet via COPY
+
+## SEC Filing Indexes
+
+Download, inspect, and safely update quarterly SEC indexes.
+
+- [`sec_get_index()`](https://iangow.github.io/farr/reference/sec_index.md)
+  [`sec_index_available_update()`](https://iangow.github.io/farr/reference/sec_index.md)
+  [`sec_parquet_last_modified()`](https://iangow.github.io/farr/reference/sec_index.md)
+  [`sec_index_local()`](https://iangow.github.io/farr/reference/sec_index.md)
+  [`sec_index_targets()`](https://iangow.github.io/farr/reference/sec_index.md)
+  [`sec_index_update()`](https://iangow.github.io/farr/reference/sec_index.md)
+  [`sec_index_update_all()`](https://iangow.github.io/farr/reference/sec_index.md)
+  : Download and maintain SEC quarterly filing indexes
 
 ## Research Design
 

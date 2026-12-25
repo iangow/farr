@@ -23,7 +23,7 @@
 
     <a class="navbar-brand me-2" href="index.html">farr</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.2.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -78,7 +78,26 @@
 <p>And the development version from <a href="https://github.com/" class="external-link">GitHub</a> with:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># install.packages("devtools")</span></span>
-<span><span class="fu">devtools</span><span class="fu">::</span><span class="fu"><a href="https://devtools.r-lib.org/reference/install-deprecated.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"iangow/farr"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">devtools</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"iangow/farr"</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="wrds-data-for-the-chapter-templates">WRDS data for the chapter templates<a class="anchor" aria-label="anchor" href="#wrds-data-for-the-chapter-templates"></a>
+</h2>
+<p>The development version (<code>farr</code> 1.2.0.9000) delegates these commands to <code>db2pq</code> &gt;= 0.0.5.9001, which is not yet on CRAN. Install both packages from GitHub; <code>db2pq</code> installs its required TOML parser automatically.</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># install.packages("pak")</span></span>
+<span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"iangow/db2pqr"</span>, <span class="st">"iangow/farr"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p>The earlier <code>farr</code> 1.2.0 source at commit <code>7da3adb</code> works with CRAN <code>db2pq</code> 0.0.5 and with newer <code>db2pq</code> versions. For the planned early-2027 CRAN updates, release <code>db2pq</code> first, wait for its Windows binaries, then release the dependent <code>farr</code> update.</p>
+<p>Open the project containing <code>data_manifest.toml</code> and run the following in the R console. For example, Chapter 14 uses <code>pead-pq.qmd</code>. Set <code>DATA_DIR</code> to the folder containing your schema folders, as for <code><a href="reference/load_parquet.html">load_parquet()</a></code>. For a new repository, you can use <code>Sys.setenv(DATA_DIR = "./data")</code> for this session.</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/iangow/farr" class="external-link">farr</a></span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/check_data.html">check_data</a></span><span class="op">(</span><span class="st">"pead"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/check_data.html">fetch_data</a></span><span class="op">(</span><span class="st">"pead"</span>, dry_run <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<p>These calls work offline. Check the folder before downloading anything. If you need to set up WRDS access, run <code><a href="https://iangow.github.io/db2pqr/reference/wrds_check_credentials.html" class="external-link">db2pq::wrds_check_credentials()</a></code> in the R console. Then download missing tables and check the files again.</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="reference/check_data.html">fetch_data</a></span><span class="op">(</span><span class="st">"pead"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/check_data.html">check_data</a></span><span class="op">(</span><span class="st">"pead"</span><span class="op">)</span></span></code></pre></div>
+<p>Use <code>update_data("pead", archive = TRUE)</code> to check for newer versions and keep a copy of each file replaced. You can also supply several chapters, as in <code>check_data(c("pead", "event-studies"))</code>, or omit the chapter to select all chapters. The functions leave unreadable files unchanged. Some chapters have additional data requirements, such as SEC filing indexes.</p>
 </div>
 </div>
   </main><aside class="col-md-3"><div class="links">

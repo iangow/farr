@@ -26,5 +26,4 @@ The result of calling `rhs(lhs)`.
 
 ``` r
 1:5 %>% sum()
-#> [1] 15
 ```

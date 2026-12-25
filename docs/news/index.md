@@ -1,5 +1,63 @@
 # Changelog
 
+## farr (development version)
+
+- Chapter data commands now delegate manifest parsing and file
+  operations to `db2pq` (\>= 0.0.5.9001). Template filename aliases
+  remain supported in `farr`. `RcppTOML` is now a dependency of `db2pq`
+  rather than a direct dependency here.
+- Release coordination: development `farr` 1.2.0.9000 requires
+  development `db2pq` \>= 0.0.5.9001, which is not yet on CRAN. For the
+  planned early-2027 updates, release `db2pq` first and wait for its
+  Windows binaries before releasing the dependent `farr`. The older
+  `farr` 1.2.0 source at `7da3adb` remains compatible with CRAN `db2pq`
+  0.0.5 and the newer `db2pq` API.
+
+## farr 1.2.0
+
+- `RcppTOML` is now a required dependency, so installing `farr` also
+  installs the parser used by the chapter data commands.
+- SEC index checks and updates close Parquet readers before replacing
+  files and return consistent paths on Windows.
+- [`check_data()`](https://iangow.github.io/farr/reference/check_data.md),
+  [`fetch_data()`](https://iangow.github.io/farr/reference/check_data.md)
+  and
+  [`update_data()`](https://iangow.github.io/farr/reference/check_data.md)
+  use the project’s `data_manifest.toml` to check, download and update
+  WRDS tables for one or more chapters. Omit the chapter to select all
+  chapters. Both download functions support offline previews with
+  `dry_run = TRUE`.
+- [`get_test_scores()`](https://iangow.github.io/farr/reference/get_test_scores.md)
+  and `test_scores` now use integers for school grades. The observations
+  in `test_scores` are unchanged.
+- Refreshed `apple_events` through September 2026 (76 events), adding 17
+  recent events and 12 historical omissions. Corrected the Macworld 2008
+  date to January 15 and retained the December 2019 entry missing from
+  Wikipedia. The updater now reads article headings, records source
+  snapshots and corrections, and refuses empty or incomplete refreshes.
+- [`sec_index_update_all()`](https://iangow.github.io/farr/reference/sec_index.md)
+  now checks quarters newest first and stops at the first unchanged file
+  by default. Use `check_all = TRUE` for a full historical scan. Results
+  contain every target quarter in newest-first order. Older local files
+  skipped by the stopping rule are reported as `unchanged`, with their
+  local timestamps; missing or unreadable local files are reported as
+  `failed`.
+- [`load_parquet()`](https://iangow.github.io/farr/reference/load_parquet.md)
+  now checks that `DATA_DIR` is set or a nonempty `data_dir` is supplied
+  before constructing a file path or querying DuckDB.
+- Added the SEC quarterly-index API proposed in
+  [\#35](https://github.com/iangow/farr/issues/35), with
+  Python-compatible Parquet vintages, explicit update statuses,
+  validated staged downloads, and optional collision-safe archives of
+  replaced files.
+- SEC downloads and updates now default to `archive = FALSE`. Set
+  `archive = TRUE` to preserve replaced files in the schema’s archive
+  directory.
+- [`sec_parquet_last_modified()`](https://iangow.github.io/farr/reference/sec_index.md)
+  now takes `year` and `quarter` instead of a file path, with `data_dir`
+  defaulting to `DATA_DIR` and `schema` to `"edgar"`, matching the SEC
+  index update functions.
+
 ## farr 1.1.1
 
 - Cumulative event returns explicitly reject returns below -1 in DuckDB,

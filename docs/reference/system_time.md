@@ -22,8 +22,5 @@ Result of evaluating `expr`
 
 ``` r
 result <- system_time(sum(1:10))
-#>    user  system elapsed
-#>       0       0       0
 result
-#> [1] 55
 ```

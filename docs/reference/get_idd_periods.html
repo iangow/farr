@@ -9,7 +9,7 @@ Inevitable Disclosure Doctrine (IDD) by state."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">farr</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.2.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -82,24 +82,9 @@ Inevitable Disclosure Doctrine (IDD) by state.</p>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">idd_periods</span> <span class="op">&lt;-</span> <span class="fu">get_idd_periods</span><span class="op">(</span>min_date <span class="op">=</span> <span class="st">"1994-01-01"</span>,</span></span>
-<span class="r-in"><span>                               max_date <span class="op">=</span> <span class="st">"2010-12-31"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">idd_periods</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 65 × 4</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    state period_type   start_date end_date  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>    </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> AK    Pre-adoption  1994-01-01 2010-12-31</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> AL    Pre-adoption  1994-01-01 2010-12-31</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> AR    Pre-adoption  1994-01-01 1997-03-18</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> AR    Post-adoption 1997-03-18 2010-12-31</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> AZ    Pre-adoption  1994-01-01 2010-12-31</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> CA    Pre-adoption  1994-01-01 2010-12-31</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> CO    Pre-adoption  1994-01-01 2010-12-31</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> CT    Pre-adoption  1994-01-01 1996-02-28</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> CT    Post-adoption 1996-02-28 2010-12-31</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> DC    Pre-adoption  1994-01-01 2010-12-31</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 55 more rows</span></span>
-</code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="va">idd_periods</span> <span class="op">&lt;-</span> <span class="fu">get_idd_periods</span><span class="op">(</span>min_date <span class="op">=</span> <span class="st">"1994-01-01"</span>,</span>
+<span>                               max_date <span class="op">=</span> <span class="st">"2010-12-31"</span><span class="op">)</span></span>
+<span><span class="va">idd_periods</span></span></code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
@@ -120,4 +105,3 @@ Inevitable Disclosure Doctrine (IDD) by state.</p>
 
 
   </body></html>
-

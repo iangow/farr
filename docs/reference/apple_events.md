@@ -1,6 +1,9 @@
 # Dates for Apple Events
 
-A data set containing the dates of Apple media events since 2005.
+A data set containing the dates of Apple media events from January 2005
+through September 2026. Wikipedia event headings are supplemented by
+documented historical entries and date corrections checked against Apple
+announcements. WWDC dates cover the full conference.
 
 ## Usage
 
@@ -10,7 +13,7 @@ apple_events
 
 ## Format
 
-A tibble with 47 rows and 3 variables:
+A tibble with 76 rows and 3 variables:
 
 - event:
 

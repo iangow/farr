@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">farr</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.2.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -44,6 +44,30 @@
       <small>Source: <a href="https://github.com/iangow/farr/blob/HEAD/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="farr-development-version">farr (development version)<a class="anchor" aria-label="anchor" href="#farr-development-version"></a></h2>
+<ul><li>Chapter data commands now delegate manifest parsing and file operations to <code>db2pq</code> (&gt;= 0.0.5.9001). Template filename aliases remain supported in <code>farr</code>. <code>RcppTOML</code> is now a dependency of <code>db2pq</code> rather than a direct dependency here.</li>
+<li>Release coordination: development <code>farr</code> 1.2.0.9000 requires development <code>db2pq</code> &gt;= 0.0.5.9001, which is not yet on CRAN. For the planned early-2027 updates, release <code>db2pq</code> first and wait for its Windows binaries before releasing the dependent <code>farr</code>. The older <code>farr</code> 1.2.0 source at <code>7da3adb</code> remains compatible with CRAN <code>db2pq</code> 0.0.5 and the newer <code>db2pq</code> API.</li>
+</ul></div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.2.0" id="farr-120">farr 1.2.0<a class="anchor" aria-label="anchor" href="#farr-120"></a></h2>
+<ul><li>
+<code>RcppTOML</code> is now a required dependency, so installing <code>farr</code> also installs the parser used by the chapter data commands.</li>
+<li>SEC index checks and updates close Parquet readers before replacing files and return consistent paths on Windows.</li>
+<li>
+<code><a href="../reference/check_data.html">check_data()</a></code>, <code><a href="../reference/check_data.html">fetch_data()</a></code> and <code><a href="../reference/check_data.html">update_data()</a></code> use the project’s <code>data_manifest.toml</code> to check, download and update WRDS tables for one or more chapters. Omit the chapter to select all chapters. Both download functions support offline previews with <code>dry_run = TRUE</code>.</li>
+<li>
+<code><a href="../reference/get_test_scores.html">get_test_scores()</a></code> and <code>test_scores</code> now use integers for school grades. The observations in <code>test_scores</code> are unchanged.</li>
+<li>Refreshed <code>apple_events</code> through September 2026 (76 events), adding 17 recent events and 12 historical omissions. Corrected the Macworld 2008 date to January 15 and retained the December 2019 entry missing from Wikipedia. The updater now reads article headings, records source snapshots and corrections, and refuses empty or incomplete refreshes.</li>
+<li>
+<code><a href="../reference/sec_index.html">sec_index_update_all()</a></code> now checks quarters newest first and stops at the first unchanged file by default. Use <code>check_all = TRUE</code> for a full historical scan. Results contain every target quarter in newest-first order. Older local files skipped by the stopping rule are reported as <code>unchanged</code>, with their local timestamps; missing or unreadable local files are reported as <code>failed</code>.</li>
+<li>
+<code><a href="../reference/load_parquet.html">load_parquet()</a></code> now checks that <code>DATA_DIR</code> is set or a nonempty <code>data_dir</code> is supplied before constructing a file path or querying DuckDB.</li>
+<li>Added the SEC quarterly-index API proposed in <a href="https://github.com/iangow/farr/issues/35" class="external-link">#35</a>, with Python-compatible Parquet vintages, explicit update statuses, validated staged downloads, and optional collision-safe archives of replaced files.</li>
+<li>SEC downloads and updates now default to <code>archive = FALSE</code>. Set <code>archive = TRUE</code> to preserve replaced files in the schema’s archive directory.</li>
+<li>
+<code><a href="../reference/sec_index.html">sec_parquet_last_modified()</a></code> now takes <code>year</code> and <code>quarter</code> instead of a file path, with <code>data_dir</code> defaulting to <code>DATA_DIR</code> and <code>schema</code> to <code>"edgar"</code>, matching the SEC index update functions.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.1.1" id="farr-111">farr 1.1.1<a class="anchor" aria-label="anchor" href="#farr-111"></a></h2>
 <ul><li>Cumulative event returns explicitly reject returns below -1 in DuckDB, including DuckDB 2.0 with <code>ieee_floating_point_ops</code> enabled (<a href="https://github.com/iangow/farr/issues/34" class="external-link">#34</a>).</li>
@@ -249,4 +273,3 @@
 
 
   </body></html>
-

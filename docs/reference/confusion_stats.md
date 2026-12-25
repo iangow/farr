@@ -38,6 +38,4 @@ classified as positive that have a positive response).
 scores <- c(0.1, 0.4, 0.35, 0.8)
 response <- c(0, 0, 1, 1)
 confusion_stats(scores, response)
-#> sensitivity   precision
-#>         0.5         1.0
 ```

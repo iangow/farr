@@ -36,7 +36,5 @@ quantiles replaced by the corresponding lower or upper cut-off.
 ``` r
 winsorized <- winsorize(1:100, prob = 0.05)
 min(winsorized, na.rm = TRUE)
-#> [1] 5.5
 max(winsorized, na.rm = TRUE)
-#> [1] 95.5
 ```

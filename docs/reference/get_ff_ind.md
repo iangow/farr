@@ -40,14 +40,5 @@ local({
   }, add = TRUE)
   head(get_ff_ind(5))
 })
-#> # A tibble: 6 × 6
-#>   ff_ind ff_ind_short_desc ff_ind_desc                  sic_min sic_max sic_desc
-#>    <int> <chr>             <chr>                          <int>   <int> <chr>
-#> 1      1 Cnsmr             Consumer Durables, Nondurab…     100     999 ""
-#> 2      1 Cnsmr             Consumer Durables, Nondurab…    2000    2399 ""
-#> 3      1 Cnsmr             Consumer Durables, Nondurab…    2700    2749 ""
-#> 4      1 Cnsmr             Consumer Durables, Nondurab…    2770    2799 ""
-#> 5      1 Cnsmr             Consumer Durables, Nondurab…    3100    3199 ""
-#> 6      1 Cnsmr             Consumer Durables, Nondurab…    3940    3989 ""
 # }
 ```
